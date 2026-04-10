@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+    <!-- Simple CSS for buttons -->
+    <style>
+        .btn { padding: 10px 20px; cursor: pointer; border: none; border-radius: 5px; color: white; }
+        .btn-success { background-color: #28a745; }
+        .btn-danger { background-color: #dc3545; }
+    </style>
+</head>
+<body>
+
+    <h2>Welcome, {{ user.username }}!</h2>
+    <p>Today is: {{ attendance.date }}</p>
+
+    <div style="margin-bottom: 20px;">
+        <form method="POST" action="{% url 'dashboard' %}">
+            {% csrf_token %}
+
+            {% if not attendance.check_in %}
+                <!-- Agar check-in nahi kiya to Green button dikhao -->
+                <button name="in" type="submit" class="btn btn-success">Clock In (Aamad)</button>
+
+            {% elif not attendance.check_out %}
+                <!-- Agar check-in ho chuka hai par out nahi kiya -->
+                <p>Checked in at: <strong>{{ attendance.check_in|time:"H:i" }}</strong></p>
+                <button name="out" type="submit" class="btn btn-danger">Clock Out (Rukhsat)</button>
+
+            {% else %}
+                <!-- Agar dono kaam ho chukay hain -->
+                <p><strong>Aaj ka kaam mukammal!</strong></p>
+                <p>Check-in: {{ attendance.check_in|time:"H:i" }} | Check-out: {{ attendance.check_out|time:"H:i" }}</p>
+            {% endif %}
+        </form>
+    </div>
+
+    <hr>
+    <a href="{% url 'apply_leave' %}">Apply for Leave (Chutti ki Darkhwast)</a>
+
+</body>
+</html>

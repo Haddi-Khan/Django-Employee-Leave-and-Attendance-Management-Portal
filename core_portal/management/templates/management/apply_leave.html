@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply for Leave</title>
+    <style>
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; }
+        input, select, textarea { width: 300px; padding: 8px; border-radius: 4px; border: 1px solid #ccc; }
+        .btn-submit { background-color: #007bff; color: white; border: none; padding: 10px 20px; cursor: pointer; }
+        .back-link { display: block; margin-top: 15px; text-decoration: none; color: #555; }
+    </style>
+</head>
+<body>
+
+    <h2>Chutti ki Darkhwast (Apply for Leave)</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Leave Type:</label>
+            <select name="type" required>
+                <option value="Sick">Sick Leave (Bimari)</option>
+                <option value="Casual">Casual Leave (Aam Chutti)</option>
+                <option value="Emergency">Emergency Leave (Zaroori Kaam)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Start Date:</label>
+            <input type="date" name="start" required>
+        </div>
+
+        <div class="form-group">
+            <label>End Date:</label>
+            <input type="date" name="end" required>
+        </div>
+
+        <div class="form-group">
+            <label>Reason (Wajah):</label>
+            <textarea name="reason" rows="4" required placeholder="Wajah likhain..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit Application</button>
+    </form>
+
+    <a href="{% url 'dashboard' %}" class="back-link">← Back to Dashboard</a>
+
+</body>
+</html>
